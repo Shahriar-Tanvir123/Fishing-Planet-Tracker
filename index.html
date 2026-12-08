@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Fishing Planet Tracker</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .lake {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .mission {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .collecting {
+            color: #60a5fa;
+        }
+
+        .mastering {
+            color: #fbbf24;
+        }
+
+        .price {
+            color: #4ade80;
+        }
+
+        input {
+            accent-color: #22c55e;
+            width: 18px;
+            height: 18px;
+        }
+
+        progress {
+            width: 100%;
+            height: 20px;
+            accent-color: #22c55e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎣 Fishing Planet Tracker</h1>
+    <p>My personal mission guide</p>
+
+    <h2 id="progressText">Progress: 0/2</h2>
+    <progress id="progressBar" value="0" max="2">
+    </progress>
+
+    <div class="lake">
+        <h2>Lone Star Lake</h2>
+        <p class="price">Estimated cost: 200 CR</p>
+
+        <div class="mission">
+            <h3 class="collecting">Collecting Mission</h3>
+
+            <label>
+                <input type="checkbox" id="fish1">
+                Trophy Guadalupe Bass
+            </label>
+
+            <p>Quest: To be confirmed</p>
+            <p>Spawn: Beaver Dam (unverified)</p>
+            <p>Coordinates: To be confirmed</p>
+            <p>Bait: Shiners</p>
+        </div>
+    </div>
+
+    <div class="lake">
+        <h2>Mudwater River</h2>
+        <p class="price">Estimated cost: 1,600 CR</p>
+
+        <div class="mission">
+            <h3 class="mastering">
+                Pike Hunt I: Casting Spoon
+            </h3>
+
+            <label>
+                <input type="checkbox" id="fish2">
+                Grass Pickerel — 1.3 lb+
+            </label>
+
+            <p>Lure: Casting Spoon</p>
+            <p>Spawn: To be confirmed</p>
+            <p>Coordinates: To be confirmed</p>
+        </div>
+    </div>
+
+    <script>
+        const boxes = document.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        function updateProgress() {
+            let completed = 0;
+
+            boxes.forEach(box => {
+                if (box.checked) completed++;
+            });
+
+            document.getElementById("progressText")
+                .textContent =
+                `Progress: ${completed}/${boxes.length}`;
+
+            document.getElementById("progressBar")
+                .max = boxes.length;
+
+            document.getElementById("progressBar")
+                .value = completed;
+        }
+
+        boxes.forEach(box => {
+            box.checked =
+                localStorage.getItem(box.id) === "true";
+
+            box.addEventListener("change", () => {
+                localStorage.setItem(box.id, box.checked);
+                updateProgress();
+            });
+        });
+
+        updateProgress();
+    </script>
+
+</body>
+</html>
